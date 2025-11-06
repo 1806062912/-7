@@ -1,0 +1,61 @@
+import string as strlib
+
+def process_files():
+    # а) Створення файла TF22_1.txt
+    with open("TF22_1.txt", "w", encoding="utf-8") as f:
+        f.write("Мандрівка до Карпат — це чудова пригода!\n")
+        f.write("Андрій і Марта збирали цікаві камінці біля річки.\n")
+        f.write("Природа така гарна, аж подих перехоплює.\n")
+        f.write("А потім усі поверталися додому з усмішкою.\n")
+        f.write("Найзахопливіша мандрівка в Карпати.\n")
+
+    print("Файл TF22_1.txt створено.\n")
+
+    # б) Читання і обробка
+    with open("TF22_1.txt", "r", encoding="utf-8") as f:
+        text = f.read()
+
+    print(" Вміст TF22_1.txt:\n")
+    print(text)
+
+    # Очищення від розділових знаків
+    punctuation_marks = strlib.punctuation + "—…«»„“"
+    for punct in punctuation_marks:
+        text = text.replace(punct, " ")
+
+    # Поділ на слова
+    words = text.split()
+
+    # Знаходимо слова з літерою "а"
+    words_with_a = [w for w in words if "а" in w.lower()]
+
+    print(" Слова, що містять літеру 'а':")
+    print(words_with_a)
+    print()
+
+    # Якщо такі слова є — знайти найдовші
+    if words_with_a:
+        max_len = max(len(w) for w in words_with_a)
+        longest_words = [w for w in words_with_a if len(w) == max_len]
+        print(f" Найбільша довжина слів з 'а': {max_len}")
+        print(" Найдовші слова з 'а':", longest_words)
+    else:
+        longest_words = []
+        print(" Слів з літерою 'а' не знайдено.")
+
+    # в) Запис у TF22_2.txt
+    with open("TF22_2.txt", "w", encoding="utf-8") as f:
+        if longest_words:
+            for w in longest_words:
+                f.write(w + "\n")
+        else:
+            f.write("Слів з літерою 'а' не знайдено.\n")
+
+    # г) Виведення результату
+    print("\nВміст TF22_2.txt:\n")
+    with open("TF22_2.txt", "r", encoding="utf-8") as f:
+        for line in f:
+            print(line.strip())
+
+# Запуск програми
+process_files()
